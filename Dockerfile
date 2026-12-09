@@ -20,7 +20,7 @@ WORKDIR /app
 # still points at the reviewed commit; --locked builds the exact dependency versions in the
 # project's Cargo.lock. Same Debian release as the runtime image, so the C library matches.
 # The user-agent value is what the upstream release build sets.
-FROM rust:1.99.1-slim-trixie@sha256:1a939748a7cbab172de91a014e3804a97af1394a8c844faa67fce9401c4e40fb AS lambda-adapter
+FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS lambda-adapter
 ADD --checksum=596bdbcea78a89084fd0b522807d04cd2f1f3f7e https://github.com/aws/aws-lambda-web-adapter.git#v1.1.0 /src
 WORKDIR /src
 RUN LAMBDA_RUNTIME_USER_AGENT=aws-lambda-rust/aws-lambda-adapter/1.1.0 \
